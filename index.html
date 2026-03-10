@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Combiner – Merge PDFs Privately in Your Browser</title>
+    <meta name="description" content="Combine pages from two PDF files into one. 100% client-side – your files never leave your browser.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ─── Header ─────────────────────────────────────────────── -->
+    <header class="app-header">
+        <div class="header-left">
+            <div class="logo">
+                <span class="logo-icon">📄</span>
+                <h1>PDF Combiner</h1>
+            </div>
+            <p class="tagline">Select pages from two PDFs and merge them into one.</p>
+        </div>
+        <div class="privacy-badge">
+            <span class="lock-icon">🔒</span>
+            <span>Your files never leave your browser</span>
+        </div>
+    </header>
+
+    <!-- ─── Main panels ───────────────────────────────────────── -->
+    <main class="panels-container">
+
+        <!-- PDF 1 Panel -->
+        <section class="pdf-panel" id="panel1" data-index="0">
+            <div class="panel-header">
+                <h2 class="panel-title panel-title--purple">PDF 1</h2>
+                <span class="page-count" id="count1">No file selected</span>
+            </div>
+
+            <div class="drop-zone" id="drop1" tabindex="0" role="button" aria-label="Select PDF 1">
+                <input type="file" accept=".pdf" id="file1" class="file-input" aria-label="Browse PDF 1">
+                <div class="drop-zone__content">
+                    <div class="drop-zone__icon">📂</div>
+                    <p class="drop-zone__text">Drag & drop a PDF here</p>
+                    <p class="drop-zone__sub">or click to browse</p>
+                </div>
+            </div>
+
+            <div class="file-name" id="fname1"></div>
+
+            <div class="select-controls" id="ctrl1" style="display:none;">
+                <button class="btn-sm" onclick="app.selectAll(0)">Select All</button>
+                <button class="btn-sm" onclick="app.deselectAll(0)">Deselect All</button>
+            </div>
+
+            <div class="pages-grid" id="grid1"></div>
+        </section>
+
+        <!-- Divider -->
+        <div class="panel-divider"></div>
+
+        <!-- PDF 2 Panel -->
+        <section class="pdf-panel" id="panel2" data-index="1">
+            <div class="panel-header">
+                <h2 class="panel-title panel-title--teal">PDF 2</h2>
+                <span class="page-count" id="count2">No file selected</span>
+            </div>
+
+            <div class="drop-zone" id="drop2" tabindex="0" role="button" aria-label="Select PDF 2">
+                <input type="file" accept=".pdf" id="file2" class="file-input" aria-label="Browse PDF 2">
+                <div class="drop-zone__content">
+                    <div class="drop-zone__icon">📂</div>
+                    <p class="drop-zone__text">Drag & drop a PDF here</p>
+                    <p class="drop-zone__sub">or click to browse</p>
+                </div>
+            </div>
+
+            <div class="file-name" id="fname2"></div>
+
+            <div class="select-controls" id="ctrl2" style="display:none;">
+                <button class="btn-sm" onclick="app.selectAll(1)">Select All</button>
+                <button class="btn-sm" onclick="app.deselectAll(1)">Deselect All</button>
+            </div>
+
+            <div class="pages-grid" id="grid2"></div>
+        </section>
+    </main>
+
+    <!-- ─── Info + Combine ─────────────────────────────────────── -->
+    <footer class="combine-footer">
+        <p class="combine-info">Selected pages from <strong>PDF 1</strong> will come first, followed by <strong>PDF 2</strong>.</p>
+        <button class="btn-combine" id="combineBtn" onclick="app.combine()">
+            <span class="btn-combine__icon">🔗</span>
+            Combine PDFs
+        </button>
+    </footer>
+
+    <!-- ─── Toast notification ─────────────────────────────────── -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ─── Libraries (CDN) ────────────────────────────────────── -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
